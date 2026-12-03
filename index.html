@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APEX//MOTION | Performance Parts & 3D Build Configurator</title>
+</head>
+<body>
+
+  <div class="announcement">
+    <span data-i18n="ann1">ENGINEERED FOR THE DRIVE.</span>
+    <span id="serverStatusPill" class="api-pill">API: CHECKING...</span>
+    <span id="annShipping">FREE SHIPPING ON ORDERS OVER $250</span>
+  </div>
+
+  <header class="header">
+    <a class="logo" href="#"><span>APEX</span><small>//MOTION</small></a>
+    <div class="head-actions">
+      <div class="theme-switch" title="Accent Theme">
+        <button type="button" class="theme-dot active" data-theme="lime" aria-label="Acid Lime" style="--dot:#d6ff3f"></button>
+        <button type="button" class="theme-dot" data-theme="red" aria-label="Brembo Red" style="--dot:#ff3b30"></button>
+        <button type="button" class="theme-dot" data-theme="bronze" aria-label="Volk Bronze" style="--dot:#e09f5a"></button>
+        <button type="button" class="theme-dot" data-theme="blue" aria-label="Bayside Blue" style="--dot:#38bdf8"></button>
+      </div>
+
+      <div class="currency-switch" aria-label="Currency selector">
+        <button type="button" class="curr active" data-curr="USD">USD</button>
+        <button type="button" class="curr" data-curr="KZT">KZT</button>
+        <button type="button" class="curr" data-curr="RUB">RUB</button>
+        <button type="button" class="curr" data-curr="EUR">EUR</button>
+      </div>
+
+      <div class="lang-switch">
+        <button type="button" class="lang active" data-lang="en">EN</button>
+        <span>/</span>
+        <button type="button" class="lang" data-lang="ru">RU</button>
+      </div>
+
+      <button type="button" class="icon-nav-btn" id="openOrders" title="Submitted Orders & Builds">
+        <span data-i18n="ordersNav">ORDERS</span> <span class="mini-badge" id="ordersCount">0</span>
+      </button>
+
+      <button type="button" class="icon-nav-btn" id="openGarage" title="Saved Garage">
+        <span>★</span> <span class="mini-badge" id="garageCount">0</span>
+      </button>
+
+      <button type="button" class="cart-btn" id="openCart">
+        <span data-i18n="bag">BUILD BAG</span> <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">AFTERMARKET / PERFORMANCE / 3D INSPECTOR</p>
+        <h1 data-i18n="heroTitle">MAKE IT<br><em>YOUR</em> MACHINE.</h1>
+        <p class="lead" data-i18n="heroText">Parts that turn a good drive into a statement. Built for performance, made for your style.</p>
+        <div class="hero-cta-group">
+          <button type="button" class="primary" data-open-store="all"><span data-i18n="shopNow">OPEN CATALOG</span> <b>↗</b></button>
+          <button type="button" class="secondary-hero-btn" id="openDynoHeroBtn"><span data-i18n="dynoBtn">DYNO SIMULATOR</span> <b>⚡</b></button>
+          <button type="button" class="secondary-hero-btn" id="openPresetHeroBtn"><span data-i18n="presetBtn">STAGE KITS</span> <b>⊞</b></button>
+        </div>
+        <div class="hero-meta">
+          <span id="heroSpecCount">24 SPEC PARTS</span>
+          <span data-i18n="builtDiff">3D CAD PBR // NODE API</span>
+        </div>
+      </div>
+
+      <div class="hero-art hero-stage">
+        <div class="hero-stage-top">
+          <div class="hero-stage-tabs" id="heroStageTabs">
+            <button type="button" class="stage-tab active" data-stage-id="4">380MM BBK</button>
+            <button type="button" class="stage-tab" data-stage-id="15">911 LED</button>
+            <button type="button" class="stage-tab" data-stage-id="18">GTS HOOD</button>
+            <button type="button" class="stage-tab" data-stage-id="21">OLED GAUGE</button>
+            <button type="button" class="stage-tab" data-stage-id="1">TI EXHAUST</button>
+          </div>
+          <span class="stage-live-badge">3D PBR // DRAG & ZOOM</span>
+        </div>
+
+        <div class="hero-3d-controls">
+          <div class="ctrl-cluster">
+            <button type="button" class="mini-3d-btn" id="heroExplodeBtn">EXPLODE</button>
+            <button type="button" class="mini-3d-btn" id="heroWireBtn">WIREFRAME</button>
+          </div>
+          <div class="ctrl-cluster">
+            <button type="button" class="mini-3d-btn active" data-hero-cam="3/4">3/4</button>
+            <button type="button" class="mini-3d-btn" data-hero-cam="front">FRONT</button>
+            <button type="button" class="mini-3d-btn" data-hero-cam="top">TOP</button>
+          </div>
+          <div class="ctrl-cluster">
+            <button type="button" class="mini-3d-btn active" data-hero-env="garage">GARAGE</button>
+            <button type="button" class="mini-3d-btn" data-hero-env="studio">STUDIO</button>
+            <button type="button" class="mini-3d-btn" data-hero-env="night">NIGHT</button>
+          </div>
+        </div>
+
+        <div id="heroViewerMount" class="hero-viewer-mount"></div>
+
+        <div class="hero-telemetry-hud">
+          <div class="hud-metric">
+            <span>ACTIVE BUILD OUTPUT</span>
+            <strong id="heroHudHp">+0 WHP</strong>
+          </div>
+          <div class="hud-metric">
+            <span>NET MASS DELTA</span>
+            <strong id="heroHudWeight">0.0 KG</strong>
+          </div>
+          <div class="hud-metric">
+            <span>BAG VALUE</span>
+            <strong id="heroHudValue">$0.00</strong>
+          </div>
+          <button type="button" class="hud-inspect-btn" id="heroInspectBtn">INSPECT PART ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          PERFORMANCE <span>✳</span> PERSONALITY <span>✳</span> 3D TELEMETRY <span>✳</span>
+          PERFORMANCE <span>✳</span> PERSONALITY <span>✳</span> 3D TELEMETRY <span>✳</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          PERFORMANCE <span>✳</span> PERSONALITY <span>✳</span> 3D TELEMETRY <span>✳</span>
+          PERFORMANCE <span>✳</span> PERSONALITY <span>✳</span> 3D TELEMETRY <span>✳</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <p class="eyebrow" data-i18n="aboutEyebrow">THE APEX//MOTION STANDARD</p>
+        <h2 data-i18n="aboutTitle">YOUR BUILD.<br>YOUR RULES.</h2>
+      </div>
+      <div>
+        <p class="about-copy" data-i18n="aboutText">We believe a car is more than a way to get there. It's a canvas, a craft, and a feeling. Find the parts that bring your vision to life.</p>
+        <div class="hero-cta-group">
+          <button type="button" class="primary" data-open-store="all"><span data-i18n="discover">LAUNCH CATALOG</span> <b>↗</b></button>
+          <button type="button" class="secondary-hero-btn" id="openFitmentGuideBtn"><span data-i18n="fitGuideBtn">WHEEL & FITMENT CALC</span> <b>⌖</b></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INDIE FAN PROJECT & EDUCATIONAL PORTFOLIO DISCLAIMER -->
+  <section class="indie-disclaimer-banner" role="note" aria-label="Indie Fan Project Notice">
+    <div class="indie-disclaimer-inner">
+      <span class="indie-badge" data-i18n="indieBadge">INDIE FAN PROJECT // PORTFOLIO DEMO</span>
+      <p data-i18n="indieText">
+        <strong>NON-COMMERCIAL CONCEPT SHOWCASE:</strong> APEX//MOTION is an independent fan-made automotive configurator and 3D CAD engineering showcase created for educational and portfolio demonstration. This is <strong>not a real store</strong> — no real parts are sold, no payments are processed, and all brand names or styling cues belong to their respective owners.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <a class="logo" href="#"><span>APEX</span><small>//MOTION</small></a>
+    <p data-i18n="footerTag">DRIVE YOUR OWN LINE.</p>
+    <p>© 2026 APEX//MOTION — VITE + NODE + THREE.JS</p>
+  </footer>
+
+  <!-- FLOATING COMPARE BAR -->
+  <div class="compare-dock" id="compareDock" hidden>
+    <div class="compare-dock-info">
+      <strong id="compareDockCount">0 / 3 SELECTED</strong>
+      <span id="compareDockNames"></span>
+    </div>
+    <div class="compare-dock-actions">
+      <button type="button" class="clear-bag-btn" id="clearCompareBtn" data-i18n="clearBag">CLEAR</button>
+      <button type="button" class="primary compact-btn" id="openCompareBtn"><span data-i18n="compareNow">COMPARE SPECS</span> <b>⇄</b></button>
+    </div>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- POP-UP STOREFRONT MODAL (CATEGORIES + FULL CATALOG) -->
+  <div class="modal store-popup-modal" id="storeModal" role="dialog" aria-modal="true">
+    <div class="store-popup-header">
+      <div>
+        <p class="eyebrow" data-i18n="featEyebrow">APEX//MOTION HARDWARE VAULT</p>
+        <h2 id="catalogHeading">FULL CATALOG (24)</h2>
+      </div>
+      <div class="store-popup-top-actions">
+        <button type="button" class="clear-bag-btn accent-outline-btn" id="openPresetStoreBtn" data-i18n="presetBtn">STAGE KITS</button>
+        <button type="button" class="clear-bag-btn accent-outline-btn" id="openFitmentStoreBtn" data-i18n="fitGuideBtn">WHEEL CALC</button>
+        <button type="button" class="clear-bag-btn" id="resetFilterBtn" data-i18n="viewAll">RESET FILTERS</button>
+        <button type="button" class="modal-close static-close" id="closeStoreModal">✕</button>
+      </div>
+    </div>
+
+    <div class="store-popup-body">
+      <div class="cat-grid popup-cat-grid" id="popupCategoriesSection">
+        <button type="button" class="cat-card" data-filter-jump="exterior">
+          <img id="catImgExterior" src="" alt="Exterior Carbon Aero">
+          <div><span>01</span><h3 data-i18n="catExt">EXTERIOR</h3><b>↗</b></div>
+        </button>
+        <button type="button" class="cat-card" data-filter-jump="wheels">
+          <img id="catImgWheels" src="" alt="Forged Wheels">
+          <div><span>02</span><h3 data-i18n="catWhl">WHEELS</h3><b>↗</b></div>
+        </button>
+        <button type="button" class="cat-card" data-filter-jump="performance">
+          <img id="catImgPerformance" src="" alt="Performance Hardware">
+          <div><span>03</span><h3 data-i18n="catPerf">PERFORMANCE</h3><b>↗</b></div>
+        </button>
+        <button type="button" class="cat-card" data-filter-jump="interior">
+          <img id="catImgInterior" src="" alt="Cockpit Steering & Controls">
+          <div><span>04</span><h3 data-i18n="catInt">INTERIOR</h3><b>↗</b></div>
+        </button>
+      </div>
+
+      <div class="fitment-bar">
+        <div class="fitment-label">
+          <span class="fit-dot"></span>
+          <strong data-i18n="fitmentTitle">VEHICLE FITMENT GARAGE</strong>
+        </div>
+        <div class="fitment-controls">
+          <select id="platformSelect" aria-label="Vehicle Platform">
+            <option value="all" data-i18n="platAll">ALL PLATFORMS (UNIVERSAL + DIRECT)</option>
+            <option value="jdm">JDM // S15 / GR86 / SUPRA / EVO</option>
+            <option value="euro">EURO // M2 / M3 / RS7 / GOLF R</option>
+            <option value="track">TRACK // FIA UNIVERSAL SPEC</option>
+          </select>
+          <span class="fitment-badge" id="fitmentStatus">24 COMPATIBLE</span>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filters">
+          <button type="button" class="filter active" data-filter="all" id="filterAllBtn">ALL (24)</button>
+          <button type="button" class="filter" data-filter="performance" data-i18n="catPerf">PERFORMANCE</button>
+          <button type="button" class="filter" data-filter="wheels" data-i18n="catWhl">WHEELS</button>
+          <button type="button" class="filter" data-filter="exterior" data-i18n="catExt">EXTERIOR</button>
+          <button type="button" class="filter" data-filter="interior" data-i18n="catInt">INTERIOR</button>
+        </div>
+
+        <div class="controls">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search parts, specs, materials..." autocomplete="off">
+            <button type="button" id="clearSearch" aria-label="Clear search" hidden>✕</button>
+          </div>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="default" data-i18n="sortDef">SORT: FEATURED</option>
+            <option value="price-asc" data-i18n="sortAsc">PRICE: LOW → HIGH</option>
+            <option value="price-desc" data-i18n="sortDesc">PRICE: HIGH → LOW</option>
+            <option value="hp-desc" data-i18n="sortHp">POWER GAIN: HIGH → LOW</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products" id="productGrid"></div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL WITH TABBED DETAILS (OVERVIEW / TECH SPECS / INSTALL) + 3D CAD VIEWER -->
+  <div class="modal sub-modal" id="quickModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="closeQuick">✕</button>
+    <div class="modal-grid">
+      <div class="modal-img">
+        <div class="view-mode-switch">
+          <button type="button" class="mode-btn active" id="btnMode2D">2D PHOTO</button>
+          <button type="button" class="mode-btn" id="btnMode3D">3D CAD VIEW</button>
+        </div>
+
+        <div class="modal-3d-toolbar" id="modal3dToolbar" hidden>
+          <button type="button" class="mini-3d-btn" id="modalExplodeBtn">EXPLODE</button>
+          <button type="button" class="mini-3d-btn" id="modalWireBtn">WIRE</button>
+          <button type="button" class="mini-3d-btn active" data-modal-cam="3/4">3/4</button>
+          <button type="button" class="mini-3d-btn" data-modal-cam="front">FRONT</button>
+          <button type="button" class="mini-3d-btn" data-modal-cam="top">TOP</button>
+          <button type="button" class="mini-3d-btn active" data-modal-env="garage">GARAGE</button>
+          <button type="button" class="mini-3d-btn" data-modal-env="studio">STUDIO</button>
+          <button type="button" class="mini-3d-btn" data-modal-env="night">NIGHT</button>
+        </div>
+
+        <img id="modalImg" src="" alt="">
+        <div id="viewer3dMount" class="viewer3d-mount" hidden></div>
+        <div id="viewer3dHint" class="viewer3d-hint" hidden>DRAG TO ORBIT • SCROLL TO ZOOM</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-head-meta">
+          <p class="eyebrow" id="modalType"></p>
+          <span class="sku-tag" id="modalSku">SKU // APX-001</span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-badges">
+          <span class="modal-fitment" id="modalFitment"></span>
+          <span class="modal-telemetry" id="modalTelemetry"></span>
+        </div>
+        <p class="modal-price" id="modalPrice"></p>
+
+        <div class="modal-tabs">
+          <button type="button" class="m-tab active" data-qv-tab="overview">OVERVIEW & SPECS</button>
+          <button type="button" class="m-tab" data-qv-tab="install">INSTALL & TORQUE</button>
+        </div>
+
+        <div class="qv-panel" id="qvPanelOverview">
+          <p class="modal-desc" id="modalDesc"></p>
+          <ul class="modal-specs" id="modalSpecs"></ul>
+        </div>
+
+        <div class="qv-panel" id="qvPanelInstall" hidden>
+          <div class="install-grid" id="modalInstallGrid"></div>
+        </div>
+
+        <div class="modal-btn-row">
+          <button type="button" class="primary modal-add" id="modalAddBtn"><span data-i18n="addToBag">ADD TO BAG</span> <b>+</b></button>
+          <button type="button" class="secondary-btn" id="modalCompareBtn" title="Add to Spec Compare">⇄</button>
+          <button type="button" class="secondary-btn" id="modalSaveBtn" title="Save to Garage">★</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURATED STAGE KITS & TURNKEY PACKAGES MODAL -->
+  <div class="modal wide-modal sub-modal" id="presetsModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="closePresets">✕</button>
+    <div class="modal-pad">
+      <p class="eyebrow" data-i18n="presetEyebrow">ENGINEERED TURNKEY PACKAGES // 1-CLICK LOAD</p>
+      <h3 class="modal-head-title" data-i18n="presetTitle">CURATED STAGE BUILD KITS</h3>
+      <div class="presets-grid" id="presetsGrid"></div>
+    </div>
+  </div>
+
+  <!-- WHEEL OFFSET & STANCE FITMENT CALCULATOR MODAL -->
+  <div class="modal wide-modal sub-modal" id="fitmentModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="closeFitmentModal">✕</button>
+    <div class="modal-pad">
+      <p class="eyebrow">CHASSIS GEOMETRY // SCRUB & POKE TELEMETRY</p>
+      <h3 class="modal-head-title">WHEEL OFFSET & FENDER CLEARANCE CALCULATOR</h3>
+
+      <div class="fit-calc-layout">
+        <div class="fit-calc-inputs">
+          <div class="fit-col-box">
+            <h4>STOCK OEM WHEEL</h4>
+            <label><span>WIDTH (INCHES)</span><input type="number" id="oemWidth" value="8.5" step="0.5" min="5" max="13"></label>
+            <label><span>OFFSET (ET MM)</span><input type="number" id="oemOffset" value="45" step="1" min="-50" max="80"></label>
+          </div>
+          <div class="fit-col-box accent-box">
+            <h4>NEW APEX FORGED WHEEL</h4>
+            <label><span>WIDTH (INCHES)</span><input type="number" id="newWidth" value="9.5" step="0.5" min="5" max="14"></label>
+            <label><span>OFFSET (ET MM)</span><input type="number" id="newOffset" value="22" step="1" min="-50" max="80"></label>
+          </div>
+        </div>
+
+        <div class="fit-calc-results">
+          <div class="fit-diagram-box">
+            <canvas id="fitmentCanvas" width="420" height="220"></canvas>
+          </div>
+          <div class="fit-metrics-row">
+            <div class="dyno-stat-box">
+              <span>OUTER POKE DELTA</span>
+              <strong id="fitPokeOut">+35.7 MM</strong>
+              <small>FENDER FLUSHNESS</small>
+            </div>
+            <div class="dyno-stat-box">
+              <span>INNER STRUT DELTA</span>
+              <strong id="fitStrutIn">-10.3 MM</strong>
+              <small>COILOVER CLEARANCE</small>
+            </div>
+            <div class="dyno-stat-box">
+              <span>RECOMMENDED SPEC</span>
+              <strong id="fitVerdict">FLUSH TRACK</strong>
+              <small id="fitCamberAdvice">-2.2° FRONT CAMBER</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DYNO POWER & TORQUE CURVE SIMULATOR MODAL -->
+  <div class="modal wide-modal sub-modal" id="dynoModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="closeDyno">✕</button>
+    <div class="modal-pad">
+      <div class="dyno-header">
+        <div>
+          <p class="eyebrow" data-i18n="dynoEyebrow">CHASSIS DYNAMOMETER // LIVE BAG TELEMETRY</p>
+          <h3 class="modal-head-title" data-i18n="dynoTitle">POWER & TORQUE CURVE SIMULATOR</h3>
+        </div>
+        <div class="dyno-base-select">
+          <label>
+            <span data-i18n="dynoBase">BASE ENGINE SPEC</span>
+            <select id="dynoEngineSelect">
+              <option value="250|340|1380">2.0T JDM / EURO (250 WHP / 340 NM / 1380 KG)</option>
+              <option value="340|450|1540">3.0T INLINE-6 (340 WHP / 450 NM / 1540 KG)</option>
+              <option value="200|210|1260">2.0 NA TRACK (200 WHP / 210 NM / 1260 KG)</option>
+              <option value="440|560|1690">4.0 V8 BITURBO (440 WHP / 560 NM / 1690 KG)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="dyno-stats-grid">
+        <div class="dyno-stat-box">
+          <span>PEAK OUTPUT</span>
+          <strong id="dynoPeakHp">250 WHP</strong>
+          <small id="dynoDeltaHp">+0 WHP GAIN</small>
+        </div>
+        <div class="dyno-stat-box">
+          <span>PEAK TORQUE</span>
+          <strong id="dynoPeakTq">340 NM</strong>
+          <small id="dynoDeltaTq">+0 NM GAIN</small>
+        </div>
+        <div class="dyno-stat-box">
+          <span>CURB WEIGHT</span>
+          <strong id="dynoMass">1380.0 KG</strong>
+          <small id="dynoDeltaMass">0.0 KG DELTA</small>
+        </div>
+        <div class="dyno-stat-box">
+          <span>POWER-TO-WEIGHT</span>
+          <strong id="dynoPwrRatio">181.2 WHP/T</strong>
+          <small id="dynoZeroHundred">0–100 KM/H: ~5.6S</small>
+        </div>
+      </div>
+
+      <div class="dyno-canvas-wrap">
+        <canvas id="dynoCanvas" width="880" height="310"></canvas>
+      </div>
+      <div class="dyno-legend">
+        <span><i class="leg-dot stock-hp"></i> STOCK WHP</span>
+        <span><i class="leg-dot tuned-hp"></i> TUNED WHP (ACTIVE BAG)</span>
+        <span><i class="leg-dot stock-tq"></i> STOCK TORQUE (NM)</span>
+        <span><i class="leg-dot tuned-tq"></i> TUNED TORQUE (NM)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE COMPARE MODAL -->
+  <div class="modal wide-modal sub-modal" id="compareModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="closeCompare">✕</button>
+    <div class="modal-pad">
+      <p class="eyebrow" data-i18n="cmpEyebrow">HARDWARE TELEMETRY MATRIX</p>
+      <h3 class="modal-head-title" data-i18n="cmpTitle">SIDE-BY-SIDE SPEC COMPARISON</h3>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT SUMMARY MODAL -->
+  <div class="modal checkout-modal sub-modal" id="checkoutModal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="closeCheckout">✕</button>
+    <div class="checkout-wrap">
+      <div class="checkout-left">
+        <p class="eyebrow" data-i18n="chkEyebrow">DISPATCH & BUILD MANIFEST</p>
+        <h3 data-i18n="chkTitle">ORDER SUMMARY</h3>
+        <div class="checkout-list" id="checkoutList"></div>
+        <div class="checkout-totals">
+          <div><span data-i18n="chkSubtotal">SUBTOTAL</span><strong id="chkSub">$0.00</strong></div>
+          <div id="chkDiscountRow" hidden><span data-i18n="chkDiscount">PROMO DISCOUNT</span><strong id="chkDiscount">-$0.00</strong></div>
+          <div><span data-i18n="chkShipping">EXPRESS FREIGHT</span><strong id="chkShip">$0.00</strong></div>
+          <div class="grand"><span data-i18n="chkGrand">TOTAL DUE</span><strong id="chkGrand">$0.00</strong></div>
+        </div>
+      </div>
+      <form class="checkout-form" id="checkoutForm">
+        <p class="eyebrow" data-i18n="chkShipTo">DESTINATION DETAILS</p>
+        <label>
+          <span data-i18n="lblName">DRIVER / RECIPIENT NAME</span>
+          <input type="text" id="custName" required placeholder="Alexey K.">
+        </label>
+        <label>
+          <span data-i18n="lblChassis">CHASSIS / BUILD PROJECT</span>
+          <input type="text" id="custChassis" placeholder="Nissan Silvia S15 / BMW M2">
+        </label>
+        <label>
+          <span data-i18n="lblCity">CITY & DELIVERY ADDRESS</span>
+          <input type="text" id="custAddress" required placeholder="Uralsk / Almaty / Tokyo">
+        </label>
+        <label>
+          <span data-i18n="lblContact">PHONE OR TELEGRAM</span>
+          <input type="text" id="custContact" required placeholder="+7 (700) 000-00-00">
+        </label>
+        <div class="checkout-warning-box" id="checkoutWarningBox" role="alert">
+          <div class="warn-head">⚠ <strong data-i18n="chkWarnTitle">FITMENT &amp; TRACK-SPEC VERIFICATION NOTICE</strong></div>
+          <p data-i18n="chkWarnBody">Confirm bolt pattern (PCD), hub bore, and ECU tune requirements for your chassis before dispatch. Motorsport components are built-to-order and simulated in this demo checkout.</p>
+          <label class="warn-ack-label">
+            <input type="checkbox" id="chkWarnAck" required>
+            <span data-i18n="chkWarnAck">I verified chassis fitment specs &amp; understand this is a build order reservation.</span>
+          </label>
+        </div>
+        <button type="submit" class="primary modal-add"><span data-i18n="confirmOrder">CONFIRM BUILD ORDER</span> <b>↗</b></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT BUILD CONFIGURATOR & CART DRAWER -->
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h3 data-i18n="yourBag">BUILD CONFIGURATOR</h3>
+      <div class="drawer-head-actions">
+        <button type="button" class="clear-bag-btn accent-outline-btn" id="openDynoDrawerBtn" data-i18n="dynoShort">DYNO ⚡</button>
+        <button type="button" class="clear-bag-btn" id="exportSpecBtn" data-i18n="exportSpec">EXPORT SPEC</button>
+        <button type="button" class="clear-bag-btn" id="clearCartBtn" data-i18n="clearBag">CLEAR</button>
+        <button type="button" class="modal-close" id="closeCart">✕</button>
+      </div>
+    </div>
+
+    <div class="build-telemetry-bar">
+      <input type="text" id="buildNameInput" placeholder="PROJECT NAME (e.g. S15 STAGE-2)" maxlength="36">
+      <div class="telemetry-pills">
+        <span class="tele-pill" id="buildHpGain">+0 WHP</span>
+        <span class="tele-pill" id="buildWeightDelta">0.0 KG</span>
+      </div>
+    </div>
+
+    <div class="drawer-items" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="PROMO: STAGE1 / TRACK15">
+        <button type="button" id="applyPromoBtn" data-i18n="applyPromo">APPLY</button>
+      </div>
+      <p class="promo-hint" id="promoStatus"></p>
+
+      <div class="shipping-bar">
+        <span id="shippingText"></span>
+        <div class="progress"><div id="shippingFill"></div></div>
+      </div>
+      <div class="total-row">
+        <span id="totalLabel">TOTAL (USD)</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button type="button" class="primary checkout-btn" id="checkoutBtn"><span data-i18n="checkout">PROCEED TO CHECKOUT</span> <b>↗</b></button>
+    </div>
+  </aside>
+
+  <!-- SLIDE-OUT SAVED GARAGE / WISHLIST DRAWER -->
+  <aside class="drawer" id="garageDrawer" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h3 data-i18n="savedGarage">SAVED GARAGE</h3>
+      <div class="drawer-head-actions">
+        <button type="button" class="clear-bag-btn" id="moveAllToBagBtn" data-i18n="moveAllBag">ADD ALL TO BAG</button>
+        <button type="button" class="modal-close" id="closeGarage">✕</button>
+      </div>
+    </div>
+    <div class="drawer-items" id="garageItems"></div>
+  </aside>
+
+  <!-- SLIDE-OUT SUBMITTED ORDERS & GARAGE LOG DRAWER (NODE.JS BACKED) -->
+  <aside class="drawer" id="ordersDrawer" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h3 data-i18n="ordersTitle">BUILD ORDERS LOG</h3>
+      <div class="drawer-head-actions">
+        <button type="button" class="clear-bag-btn" id="refreshOrdersBtn">SYNC</button>
+        <button type="button" class="modal-close" id="closeOrders">✕</button>
+      </div>
+    </div>
+    <div class="drawer-items" id="ordersItems"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
